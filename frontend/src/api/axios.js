@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: 'https://expense-voucher-system.onrender.com/api',
 });
 
 api.interceptors.request.use((config) => {
@@ -18,12 +18,14 @@ api.interceptors.response.use(
     if (error.response && error.response.status === 401) {
       localStorage.removeItem('evms_token');
       localStorage.removeItem('evms_user');
+
       if (window.location.pathname !== '/login') {
         window.location.href = '/login';
       }
     }
+
     return Promise.reject(error);
-  },
+  }
 );
 
 export default api;
